@@ -6,11 +6,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
   ShieldCheck,
-  Award,
-  Sparkles,
   MessageCircle,
   Calendar,
-  ChevronRight,
 } from "lucide-react";
 import { JewelryItem } from "@/lib/data";
 
@@ -82,6 +79,7 @@ export default function ProductDossierModal({
                   src={currentImage}
                   alt={item.name}
                   fill
+                  sizes="(max-width: 1024px) 100vw, 500px"
                   className="object-contain p-4"
                 />
                 
@@ -111,6 +109,7 @@ export default function ProductDossierModal({
                         src={img}
                         alt={`${item.name} angle ${idx + 1}`}
                         fill
+                        sizes="80px"
                         className="object-contain p-1"
                       />
                     </button>
@@ -140,9 +139,9 @@ export default function ProductDossierModal({
                 </p>
 
                 {/* Craftsmanship Note */}
-                <div className="p-4 bg-[#FAFAF8] border-l-2 border-[#C2A676] mb-6">
+                <div className="p-4 bg-[#FAFAF8] border-l-2 border-[#C2A676] rounded-r-xl mb-6">
                   <p className="font-sans text-xs text-[#5A5A62] leading-relaxed italic">
-                    "{item.craftsmanship}"
+                    &ldquo;{item.craftsmanship}&rdquo;
                   </p>
                   <span className="block font-sans text-[9px] uppercase tracking-widest text-[#8E8E98] mt-2">
                     — Sneha Parekh, Creative Director

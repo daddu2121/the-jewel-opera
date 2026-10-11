@@ -15,6 +15,7 @@ export default function AtelierBackgroundTexture() {
           alt="Luxury Jewelry Aesthetic Backdrop"
           fill
           priority
+          sizes="100vw"
           className="object-cover object-center opacity-60 filter brightness-85 contrast-115 scale-105"
         />
         {/* Soft Alabaster/Porcelain Veil Overlay keeping readability while showing rich jewelry details */}

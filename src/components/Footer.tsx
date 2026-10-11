@@ -1,17 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import {
-  MessageCircle,
-  Mail,
-  MapPin,
-  Phone,
-  ShieldCheck,
-  Award,
-  CheckCircle2,
-  Sparkles,
-} from "lucide-react";
+import { Mail, MapPin, Phone, MessageCircle } from "lucide-react";
 
 interface FooterProps {
   onOpenBooking: () => void;

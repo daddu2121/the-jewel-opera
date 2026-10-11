@@ -14,6 +14,7 @@ export default function Navbar() {
           alt="High Jewelry Aesthetic Texture"
           fill
           priority
+          sizes="100vw"
           className="object-cover object-center opacity-20 filter brightness-75 contrast-125 pointer-events-none scale-105"
         />
         {/* Soft Pearlescent Vignette Overlay */}

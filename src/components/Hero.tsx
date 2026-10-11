@@ -58,6 +58,7 @@ export default function Hero({
                   src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500&q=80"
                   alt="Engagement Ring"
                   fill
+                  sizes="240px"
                   className="object-contain p-2 group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -87,6 +88,7 @@ export default function Hero({
                 alt="Decagon 10H&A Super Ideal Solitaire Ring by Sneha Parekh"
                 fill
                 priority
+                sizes="(max-width: 1024px) 100vw, 540px"
                 className="object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.08)]"
               />
             </div>
@@ -136,6 +138,7 @@ export default function Hero({
                   src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=500&q=80"
                   alt="Wedding Band"
                   fill
+                  sizes="240px"
                   className="object-contain p-2 group-hover:scale-105 transition-transform duration-500"
                 />
               </div>

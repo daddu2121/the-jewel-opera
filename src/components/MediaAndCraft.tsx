@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, Play, Sparkles } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 
 interface MediaAndCraftProps {
   onOpenBooking: () => void;
@@ -34,6 +34,7 @@ export default function MediaAndCraft({
               src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=1200&q=85"
               alt="Diamond Optical Performance Media"
               fill
+              sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover opacity-85 group-hover:scale-104 transition-transform duration-700 ease-out brightness-90 contrast-110"
             />
 
@@ -70,6 +71,7 @@ export default function MediaAndCraft({
               src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=1200&q=85"
               alt="Why The Jewel Opera Atelier Philosophy"
               fill
+              sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover opacity-85 group-hover:scale-104 transition-transform duration-700 ease-out brightness-90 contrast-110"
             />
 

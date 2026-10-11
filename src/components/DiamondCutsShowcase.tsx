@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, ChevronLeft, ChevronRight, CheckCircle2, ArrowRight } from "lucide-react";
+import { Sparkles, ArrowRight } from "lucide-react";
 import { WHITE_SERIES_CUTS, DiamondCut } from "@/lib/data";
 
 interface DiamondCutsShowcaseProps {
@@ -54,6 +54,7 @@ export default function DiamondCutsShowcase({
                     src={cut.image}
                     alt={cut.name}
                     fill
+                    sizes="(max-width: 640px) 120px, 150px"
                     className={`object-contain transition-transform duration-500 ${
                       isSelected ? "scale-105" : "group-hover:scale-102"
                     }`}
@@ -95,6 +96,7 @@ export default function DiamondCutsShowcase({
                     src={activeCut.image}
                     alt={activeCut.name}
                     fill
+                    sizes="(max-width: 640px) 230px, 260px"
                     className="object-contain"
                   />
                 </div>

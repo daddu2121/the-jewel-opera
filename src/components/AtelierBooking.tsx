@@ -1,14 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
-  CalendarDays,
   CheckCircle2,
-  MessageCircle,
-  Phone,
-  Sparkles,
   ArrowRight,
   ShieldCheck,
 } from "lucide-react";
@@ -55,23 +51,16 @@ export default function AtelierBooking({
   const [formData, setFormData] = useState({
     name: "",
     contact: "",
-    category: preselectedCategory || "White Series™ Engagement Solitaire",
+    category: "",
     date: "",
     consultationType: "studio",
     notes: "",
   });
   const [submitted, setSubmitted] = useState(false);
-  const [minDate, setMinDate] = useState("");
 
-  useEffect(() => {
-    setMinDate(new Date().toISOString().split("T")[0]);
-  }, []);
-
-  useEffect(() => {
-    if (preselectedCategory) {
-      setFormData((prev) => ({ ...prev, category: preselectedCategory }));
-    }
-  }, [preselectedCategory]);
+  // Compute minDate safely on client without effect cascading render
+  const minDate = typeof window !== "undefined" ? new Date().toISOString().split("T")[0] : "";
+  const currentCategory = formData.category || preselectedCategory || CATEGORIES[0];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -254,7 +243,7 @@ export default function AtelierBooking({
                         Piece or Collection of Interest
                       </label>
                       <select
-                        value={formData.category}
+                        value={currentCategory}
                         onChange={(e) =>
                           setFormData((prev) => ({
                             ...prev,

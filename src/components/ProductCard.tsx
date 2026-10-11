@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ShieldCheck, Award, Eye, MessageCircle, ArrowRight } from "lucide-react";
+import { ShieldCheck, Eye } from "lucide-react";
 import { JewelryItem } from "@/lib/data";
 
 interface ProductCardProps {
@@ -39,6 +39,7 @@ export default function ProductCard({
           src={item.image}
           alt={item.name}
           fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           className="object-cover group-hover:scale-106 transition-transform duration-700 ease-out"
         />
 
