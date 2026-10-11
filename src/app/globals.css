@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Brand Luxury Light Colors */
+  --color-porcelain: #FFFFFF;
+  --color-alabaster: #FAFAF8;
+  --color-warm-ivory: #F5F4F0;
+  --color-platinum: #EAE8E3;
+  --color-slate-hairline: #E5E7EB;
+  
+  --color-charcoal-deep: #111111;
+  --color-charcoal-medium: #2C2C30;
+  --color-charcoal-muted: #5A5A62;
+  --color-charcoal-light: #8E8E98;
+
+  --color-champagne-gold: #C2A676;
+  --color-champagne-pale: #EFE6D8;
+  --color-gold-accent: #B38F56;
+
+  /* Typography */
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", "Didot", "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-montserrat), "Montserrat", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ─── Base Reset & Luxury Typography ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 105.5%; /* Subtle, balanced font scale increase across all components */
+}
+
+body {
+  background-color: #FAF9F5;
+  color: #111111;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
+  background-image: 
+    /* Subtle geometric diamond facet watermark pattern */
+    linear-gradient(45deg, rgba(194, 166, 118, 0.045) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(194, 166, 118, 0.045) 1px, transparent 1px),
+    /* Delicate cotton paper micro-dot stationery texture */
+    radial-gradient(rgba(194, 166, 118, 0.09) 0.8px, transparent 0.8px);
+  background-size: 56px 56px, 56px 56px, 28px 28px;
+  background-position: 0 0, 0 0, 14px 14px;
+  background-attachment: fixed;
+}
+
+::selection {
+  background-color: #E8E2D8;
+  color: #111111;
+}
+
+/* ─── Luxury Editorial Lines & Accents ─── */
+.editorial-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.15), transparent);
+}
+
+.gold-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C2A676, transparent);
+}
+
+.thin-underline {
+  position: relative;
+}
+.thin-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: #111111;
+  transform: scaleX(0.7);
+  transition: transform 0.3s ease;
+}
+.thin-underline:hover::after {
+  transform: scaleX(1);
+}
+
+/* ─── Clean Museum Glass & Stylish Curved Surfaces ─── */
+.museum-card {
+  background: #FFFFFF;
+  border: 1px solid #EAE8E3;
+  border-radius: 1.25rem; /* 20px stylish luxury curve */
+  overflow: hidden;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.museum-card:hover {
+  border-color: #C2A676;
+  box-shadow: 0 20px 35px -8px rgba(194, 166, 118, 0.12), 0 4px 16px rgba(0, 0, 0, 0.04);
+  transform: translateY(-2px);
+}
+
+.spec-sheet-cell {
+  border-bottom: 1px solid #F0EFEA;
+  padding: 10px 0;
+}
+
+/* ─── Stylish Luxury Buttons (Refined Curved Contours) ─── */
+.btn-editorial {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 12px 28px;
+  border-radius: 9999px; /* Stylish modern luxury pill curve */
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-editorial-dark {
+  background-color: #111111;
+  color: #FFFFFF;
+  border: 1px solid #111111;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.btn-editorial-dark:hover {
+  background-color: #262626;
+  border-color: #262626;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+.btn-editorial-outline {
+  background-color: transparent;
+  color: #111111;
+  border: 1px solid #D5D3CC;
+}
+.btn-editorial-outline:hover {
+  border-color: #111111;
+  background-color: #F5F4F0;
+}
+
+.btn-editorial-gold {
+  background-color: #C2A676;
+  color: #FFFFFF;
+  border: 1px solid #C2A676;
+  box-shadow: 0 2px 8px rgba(194, 166, 118, 0.25);
+}
+.btn-editorial-gold:hover {
+  background-color: #B38F56;
+  border-color: #B38F56;
+  box-shadow: 0 4px 14px rgba(194, 166, 118, 0.35);
+}
+
+/* ─── Clean Custom Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAFAF8;
+}
+::-webkit-scrollbar-thumb {
+  background: #D8D6D0;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B8B6B0;
+}
