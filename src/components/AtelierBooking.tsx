@@ -2,12 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  X,
-  CheckCircle2,
-  ArrowRight,
-  ShieldCheck,
-} from "lucide-react";
+import { X, CheckCircle2, Sparkles, MessageCircle, Calendar } from "lucide-react";
 
 interface AtelierBookingProps {
   isOpen: boolean;
@@ -15,30 +10,21 @@ interface AtelierBookingProps {
   preselectedCategory?: string;
 }
 
-const CATEGORIES = [
-  "White Series™ Engagement Solitaire",
-  "Decagon 10H&A Diamond Ring",
-  "Zambian Emerald Haute Suite",
-  "Wedding Bands & Eternity Rings",
-  "Graduated Diamond River Necklace",
-  "Custom Bespoke Commission",
-];
-
 const CONSULTATION_TYPES = [
   {
     id: "studio",
-    label: "Private Studio Visit",
-    sub: "In-person at Nagpur Atelier",
+    label: "Nagpur Atelier Visit",
+    sub: "Private in-person viewing session",
   },
   {
     id: "virtual",
     label: "Virtual Video Consultation",
-    sub: "Private video session with Sneha",
+    sub: "1-on-1 video call with Sneha Parekh",
   },
   {
     id: "whatsapp",
-    label: "WhatsApp Concierge",
-    sub: "Immediate styling & diamond specs",
+    label: "Direct WhatsApp Concierge",
+    sub: "Instant digital specs & high-res clips",
   },
 ];
 
@@ -47,20 +33,17 @@ export default function AtelierBooking({
   onClose,
   preselectedCategory,
 }: AtelierBookingProps) {
-  const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
     name: "",
-    contact: "",
-    category: "",
+    phone: "",
+    email: "",
+    city: "",
+    category: preselectedCategory || "Diamond Solitaires & Rings",
     date: "",
     consultationType: "studio",
     notes: "",
   });
   const [submitted, setSubmitted] = useState(false);
-
-  // Compute minDate safely on client without effect cascading render
-  const minDate = typeof window !== "undefined" ? new Date().toISOString().split("T")[0] : "";
-  const currentCategory = formData.category || preselectedCategory || CATEGORIES[0];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -70,12 +53,13 @@ export default function AtelierBooking({
   const handleClose = () => {
     onClose();
     setTimeout(() => {
-      setStep(1);
       setSubmitted(false);
       setFormData({
         name: "",
-        contact: "",
-        category: "White Series™ Engagement Solitaire",
+        phone: "",
+        email: "",
+        city: "",
+        category: "Diamond Solitaires & Rings",
         date: "",
         consultationType: "studio",
         notes: "",
@@ -83,243 +67,243 @@ export default function AtelierBooking({
     }, 300);
   };
 
-  const isStep1Valid = formData.name && formData.contact && formData.consultationType;
-  const isStep2Valid = formData.category && formData.date;
+  const whatsappDirectMessage = encodeURIComponent(
+    `Hello Sneha Parekh! I would like to book an atelier consultation for "${formData.category || preselectedCategory || 'Bespoke Jewelry'}". My name is ${formData.name || 'a client'}.`
+  );
 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={handleClose}
-            className="fixed inset-0 bg-[#111111]/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#063F52]/80 backdrop-blur-md"
           />
 
           {/* Modal Container */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 20 }}
+            initial={{ opacity: 0, scale: 0.95, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 20 }}
+            exit={{ opacity: 0, scale: 0.95, y: 16 }}
             transition={{ duration: 0.3 }}
-            className="relative w-full max-w-xl bg-white border border-[#EAE8E3] rounded-3xl shadow-2xl z-10 overflow-hidden my-auto p-8 sm:p-10"
+            className="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-[#D4AF37]/40 overflow-hidden z-10 my-auto"
           >
             {/* Header */}
-            <div className="flex items-center justify-between pb-6 border-b border-[#EAE8E3] mb-6">
-              <div>
-                <span className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[#C2A676] block mb-1">
-                  THE JEWEL OPERA
-                </span>
-                <h3 className="font-serif text-2xl sm:text-3xl text-[#111111] font-light uppercase tracking-wide">
-                  Private Consultation
-                </h3>
-              </div>
+            <div className="bg-[#063F52] text-white p-6 sm:p-7 relative border-b border-[rgba(212,175,55,0.25)]">
               <button
                 onClick={handleClose}
-                className="p-2 text-[#5A5A62] hover:text-[#111111] hover:bg-[#FAFAF8] rounded-full transition-colors cursor-pointer"
-                aria-label="Close booking modal"
+                className="absolute top-6 right-6 p-1.5 rounded-full hover:bg-white/10 text-white/80 hover:text-white transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
+
+              <div className="flex items-center gap-2 mb-1.5 text-[#E5C158] text-[10px] tracking-[0.28em] uppercase font-bold">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>The Jewel Opera · Private Atelier</span>
+              </div>
+
+              <h3 className="font-serif text-2xl sm:text-3xl text-white font-normal uppercase tracking-wide">
+                Book Private Consultation
+              </h3>
+
+              <p className="font-sans text-xs text-white/80 mt-1 leading-relaxed">
+                Connect directly with <strong>Sneha Parekh</strong> (Graduate Diamond Expert, GIA) for solitaire sourcing, bridal design, or heirloom rejuvenation.
+              </p>
             </div>
 
-            {submitted ? (
-              /* Success State */
-              <div className="text-center py-10">
-                <div className="w-16 h-16 bg-[#FAFAF8] border border-[#EAE8E3] rounded-full flex items-center justify-center mx-auto mb-6">
-                  <CheckCircle2 className="w-8 h-8 text-[#C2A676]" />
-                </div>
-                <h4 className="font-serif text-2xl text-[#111111] uppercase tracking-wide mb-3">
-                  Appointment Requested
-                </h4>
-                <p className="font-sans text-xs sm:text-sm text-[#5A5A62] max-w-sm mx-auto mb-8 leading-relaxed">
-                  Thank you, <strong>{formData.name}</strong>. Sneha Parekh’s private atelier concierge will contact you via WhatsApp/Phone shortly to confirm your preferred time slot.
-                </p>
-                <button
-                  onClick={handleClose}
-                  className="btn-editorial btn-editorial-dark cursor-pointer"
-                >
-                  Return to Atelier
-                </button>
-              </div>
-            ) : (
-              /* Form State */
-              <form onSubmit={handleSubmit}>
-                {step === 1 ? (
-                  <div className="space-y-6">
-                    <div>
-                      <label className="block font-sans text-[10px] uppercase tracking-[0.2em] text-[#8E8E98] mb-2">
-                        Preferred Consultation Mode
-                      </label>
-                      <div className="grid grid-cols-1 gap-2.5">
-                        {CONSULTATION_TYPES.map((type) => (
+            {/* Content Area */}
+            <div className="p-6 sm:p-8">
+              {!submitted ? (
+                <form onSubmit={handleSubmit} className="space-y-5 text-left">
+                  
+                  {/* Consultation Type Selector */}
+                  <div>
+                    <label className="block font-sans text-[10.5px] uppercase tracking-wider font-bold text-[#063F52] mb-2">
+                      Select Preferred Experience:
+                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      {CONSULTATION_TYPES.map((type) => {
+                        const isSelected = formData.consultationType === type.id;
+                        return (
                           <button
                             key={type.id}
                             type="button"
                             onClick={() =>
-                              setFormData((prev) => ({
-                                ...prev,
-                                consultationType: type.id,
-                              }))
+                              setFormData({ ...formData, consultationType: type.id })
                             }
-                            className={`p-3.5 text-left border rounded-xl transition-all cursor-pointer flex items-center justify-between ${
-                              formData.consultationType === type.id
-                                ? "bg-[#FAFAF8] border-[#111111] shadow-xs ring-1 ring-[#111111]"
-                                : "bg-white border-[#EAE8E3] hover:border-[#C2A676]"
+                            className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
+                              isSelected
+                                ? "bg-[#063F52] border-[#063F52] text-white shadow-xs"
+                                : "bg-[#FDFBF7] border-[#E5E9EB] text-[#5A5A62] hover:border-[#D4AF37]"
                             }`}
                           >
-                            <div>
-                              <p className="font-sans text-xs font-semibold tracking-wider text-[#111111] uppercase">
-                                {type.label}
-                              </p>
-                              <p className="font-sans text-[10px] text-[#8E8E98]">
-                                {type.sub}
-                              </p>
-                            </div>
-                            {formData.consultationType === type.id && (
-                              <CheckCircle2 className="w-4 h-4 text-[#111111]" />
-                            )}
+                            <span className="block font-sans text-xs font-bold leading-tight">
+                              {type.label}
+                            </span>
+                            <span className={`block text-[10px] mt-0.5 leading-snug ${isSelected ? "text-[#E5C158]" : "text-[#8E8E98]"}`}>
+                              {type.sub}
+                            </span>
                           </button>
-                        ))}
-                      </div>
+                        );
+                      })}
                     </div>
+                  </div>
 
+                  {/* Personal Information */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block font-sans text-[10px] uppercase tracking-[0.2em] text-[#8E8E98] mb-1.5">
-                        Full Name
+                      <label className="block font-sans text-[10.5px] uppercase tracking-wider font-semibold text-[#063F52] mb-1">
+                        Your Full Name *
                       </label>
                       <input
                         type="text"
                         required
-                        placeholder="e.g. Aanya Singhania"
+                        placeholder="e.g. Radhika Sharma"
                         value={formData.name}
-                        onChange={(e) =>
-                          setFormData((prev) => ({ ...prev, name: e.target.value }))
-                        }
-                        className="w-full bg-[#FAFAF8] border border-[#EAE8E3] rounded-xl px-4 py-3 font-sans text-xs text-[#111111] outline-none focus:border-[#111111] transition-colors"
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        className="w-full px-3.5 py-2.5 text-xs font-sans bg-[#FDFBF7] border border-[#E5E9EB] rounded-xl outline-none focus:border-[#063F52] text-[#111111]"
                       />
                     </div>
 
                     <div>
-                      <label className="block font-sans text-[10px] uppercase tracking-[0.2em] text-[#8E8E98] mb-1.5">
-                        WhatsApp / Contact Number
+                      <label className="block font-sans text-[10.5px] uppercase tracking-wider font-semibold text-[#063F52] mb-1">
+                        Phone / WhatsApp *
                       </label>
                       <input
                         type="tel"
                         required
                         placeholder="+91 98765 43210"
-                        value={formData.contact}
-                        onChange={(e) =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            contact: e.target.value,
-                          }))
-                        }
-                        className="w-full bg-[#FAFAF8] border border-[#EAE8E3] rounded-xl px-4 py-3 font-sans text-xs text-[#111111] outline-none focus:border-[#111111] transition-colors"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        className="w-full px-3.5 py-2.5 text-xs font-sans bg-[#FDFBF7] border border-[#E5E9EB] rounded-xl outline-none focus:border-[#063F52] text-[#111111]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block font-sans text-[10.5px] uppercase tracking-wider font-semibold text-[#063F52] mb-1">
+                        Your City
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g. Nagpur / Mumbai / Delhi"
+                        value={formData.city}
+                        onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                        className="w-full px-3.5 py-2.5 text-xs font-sans bg-[#FDFBF7] border border-[#E5E9EB] rounded-xl outline-none focus:border-[#063F52] text-[#111111]"
                       />
                     </div>
 
-                    <button
-                      type="button"
-                      disabled={!isStep1Valid}
-                      onClick={() => setStep(2)}
-                      className={`btn-editorial w-full mt-4 cursor-pointer ${
-                        isStep1Valid
-                          ? "btn-editorial-dark"
-                          : "bg-neutral-200 text-neutral-400 cursor-not-allowed"
-                      }`}
-                    >
-                      <span>Continue to Atelier Details</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                ) : (
-                  <div className="space-y-6">
                     <div>
-                      <label className="block font-sans text-[10px] uppercase tracking-[0.2em] text-[#8E8E98] mb-1.5">
-                        Piece or Collection of Interest
+                      <label className="block font-sans text-[10.5px] uppercase tracking-wider font-semibold text-[#063F52] mb-1">
+                        Jewelry Interest
                       </label>
                       <select
-                        value={currentCategory}
-                        onChange={(e) =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            category: e.target.value,
-                          }))
-                        }
-                        className="w-full bg-[#FAFAF8] border border-[#EAE8E3] rounded-xl px-4 py-3 font-sans text-xs text-[#111111] outline-none focus:border-[#111111] transition-colors"
+                        value={formData.category}
+                        onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                        className="w-full px-3.5 py-2.5 text-xs font-sans bg-[#FDFBF7] border border-[#E5E9EB] rounded-xl outline-none focus:border-[#063F52] text-[#111111] cursor-pointer"
                       >
-                        {CATEGORIES.map((cat) => (
-                          <option key={cat} value={cat}>
-                            {cat}
-                          </option>
-                        ))}
+                        <option value="Diamond Solitaires & Rings">Diamond Solitaires &amp; Rings</option>
+                        <option value="Bridal Trousseau & Gemstones">Bridal Trousseau &amp; Gemstones</option>
+                        <option value="Polki & Heirloom Redesign">Polki &amp; Heirloom Redesign</option>
+                        <option value="Gold Kadas, Bangles & Hoops">Gold Kadas, Bangles &amp; Hoops</option>
+                        <option value="Custom Bespoke Commission">Custom Bespoke Commission</option>
                       </select>
                     </div>
+                  </div>
 
+                  {/* Preferred Date & Notes */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block font-sans text-[10px] uppercase tracking-[0.2em] text-[#8E8E98] mb-1.5">
+                      <label className="block font-sans text-[10.5px] uppercase tracking-wider font-semibold text-[#063F52] mb-1">
                         Preferred Date
                       </label>
                       <input
                         type="date"
-                        required
-                        min={minDate || undefined}
                         value={formData.date}
-                        onChange={(e) =>
-                          setFormData((prev) => ({ ...prev, date: e.target.value }))
-                        }
-                        className="w-full bg-[#FAFAF8] border border-[#EAE8E3] rounded-xl px-4 py-3 font-sans text-xs text-[#111111] outline-none focus:border-[#111111] transition-colors"
+                        onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                        className="w-full px-3.5 py-2.5 text-xs font-sans bg-[#FDFBF7] border border-[#E5E9EB] rounded-xl outline-none focus:border-[#063F52] text-[#111111]"
                       />
                     </div>
 
                     <div>
-                      <label className="block font-sans text-[10px] uppercase tracking-[0.2em] text-[#8E8E98] mb-1.5">
-                        Specific Diamond Specs / Ring Size (Optional)
+                      <label className="block font-sans text-[10.5px] uppercase tracking-wider font-semibold text-[#063F52] mb-1">
+                        Special Notes / Requirements
                       </label>
-                      <textarea
-                        rows={3}
-                        placeholder="Desired carat weight (e.g. 2.0 ct), diamond cut, metal preference, or ring size..."
+                      <input
+                        type="text"
+                        placeholder="Carat preference, budget, occasion..."
                         value={formData.notes}
-                        onChange={(e) =>
-                          setFormData((prev) => ({ ...prev, notes: e.target.value }))
-                        }
-                        className="w-full bg-[#FAFAF8] border border-[#EAE8E3] rounded-xl px-4 py-3 font-sans text-xs text-[#111111] outline-none focus:border-[#111111] transition-colors resize-none"
+                        onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                        className="w-full px-3.5 py-2.5 text-xs font-sans bg-[#FDFBF7] border border-[#E5E9EB] rounded-xl outline-none focus:border-[#063F52] text-[#111111]"
                       />
                     </div>
-
-                    <div className="flex gap-3 pt-2">
-                      <button
-                        type="button"
-                        onClick={() => setStep(1)}
-                        className="btn-editorial btn-editorial-outline w-1/3 cursor-pointer"
-                      >
-                        Back
-                      </button>
-                      <button
-                        type="submit"
-                        disabled={!isStep2Valid}
-                        className={`btn-editorial w-2/3 cursor-pointer ${
-                          isStep2Valid
-                            ? "btn-editorial-dark"
-                            : "bg-neutral-200 text-neutral-400 cursor-not-allowed"
-                        }`}
-                      >
-                        Submit Consultation Request
-                      </button>
-                    </div>
                   </div>
-                )}
-              </form>
-            )}
 
-            <div className="mt-8 pt-4 border-t border-[#F0EFEA] flex items-center justify-center gap-2 text-[10px] font-sans text-[#8E8E98] uppercase tracking-widest">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#C2A676]" />
-              <span>Strict Privacy Guaranteed · Nagpur Atelier</span>
+                  {/* Submission Actions */}
+                  <div className="pt-3 space-y-2.5">
+                    <button
+                      type="submit"
+                      className="w-full btn-atelier btn-atelier-teal py-3 text-xs flex items-center justify-center gap-2"
+                    >
+                      <Calendar className="w-4 h-4 text-[#E5C158]" />
+                      <span>Confirm Private Appointment Request</span>
+                    </button>
+
+                    <a
+                      href={`https://wa.me/919823000000?text=${whatsappDirectMessage}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full btn-atelier btn-atelier-gold text-xs py-2.5 flex items-center justify-center gap-2"
+                    >
+                      <MessageCircle className="w-4 h-4 text-[#063F52]" />
+                      <span>Skip Form &amp; Chat on WhatsApp Directly</span>
+                    </a>
+                  </div>
+
+                  <p className="text-[10px] text-center text-[#8E8E98] tracking-wider uppercase">
+                    🔒 Strict Confidentiality Guaranteed · Private Salon in Nagpur &amp; Pan-India Virtual
+                  </p>
+
+                </form>
+              ) : (
+                /* Success View */
+                <div className="text-center py-8 space-y-4">
+                  <div className="w-16 h-16 rounded-full bg-[#063F52] text-[#E5C158] flex items-center justify-center mx-auto shadow-lg border border-[#D4AF37]">
+                    <CheckCircle2 className="w-8 h-8" />
+                  </div>
+                  <h4 className="font-serif text-2xl text-[#063F52]">
+                    Appointment Request Received
+                  </h4>
+                  <p className="font-sans text-xs text-[#5A5A62] max-w-sm mx-auto leading-relaxed">
+                    Thank you, <strong>{formData.name}</strong>. Sneha Parekh or our private atelier concierge will contact you via WhatsApp / Phone shortly to confirm your session.
+                  </p>
+                  
+                  <div className="pt-4 flex justify-center gap-3">
+                    <a
+                      href={`https://wa.me/919823000000?text=${whatsappDirectMessage}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-atelier btn-atelier-teal text-xs py-2.5 px-5"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5 text-[#E5C158]" />
+                      <span>Open WhatsApp Now</span>
+                    </a>
+                    <button
+                      onClick={handleClose}
+                      className="btn-atelier btn-atelier-outline text-xs py-2.5 px-5"
+                    >
+                      Close
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
+
           </motion.div>
         </div>
       )}

@@ -1,265 +1,249 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  X,
-  ShieldCheck,
-  MessageCircle,
-  Calendar,
-} from "lucide-react";
-import { JewelryItem } from "@/lib/data";
+import { X, ShieldCheck, MessageCircle, Calendar, Heart, Share2, Sparkles, Check } from "lucide-react";
+import { Product } from "@/data/products";
 
 interface ProductDossierModalProps {
-  item: JewelryItem | null;
+  product: Product | null;
   onClose: () => void;
-  onBookViewing: (item: JewelryItem) => void;
+  onBookViewing: (product: Product) => void;
+  isWishlisted: boolean;
+  onToggleWishlist: (product: Product) => void;
 }
 
 export default function ProductDossierModal({
-  item,
+  product,
   onClose,
   onBookViewing,
+  isWishlisted,
+  onToggleWishlist,
 }: ProductDossierModalProps) {
-  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [selectedCustomMetal, setSelectedCustomMetal] = useState<string | null>(null);
+  const [copiedLink, setCopiedLink] = useState(false);
 
-  if (!item) return null;
+  useEffect(() => {
+    if (product) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [product]);
 
-  const currentImage = item.gallery[activeImageIndex] || item.image;
+  if (!product) return null;
+
+  const currentMetal = selectedCustomMetal ?? product.metal;
+
+  const handleShare = () => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(window.location.href);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
+    }
+  };
+
+  const whatsappMessage = encodeURIComponent(
+    `Hello Sneha Parekh! I am enquiring about "${product.title}" (${product.materialCategory} - ${product.subcategory}, ${currentMetal}) from The Jewel Opera archive. Could you please share the price dossier and viewing availability?`
+  );
 
   return (
-    <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-10 overflow-y-auto">
-        {/* Backdrop */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 bg-[#111111]/60 backdrop-blur-sm"
-        />
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+      {/* Backdrop */}
+      <div
+        onClick={onClose}
+        className="fixed inset-0 bg-[#063F52]/80 backdrop-blur-md transition-opacity"
+      />
 
-        {/* Modal Window */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.96, y: 20 }}
-          transition={{ duration: 0.3 }}
-          className="relative w-full max-w-5xl bg-white border border-[#EAE8E3] rounded-3xl shadow-2xl z-10 overflow-hidden my-auto max-h-[92vh] flex flex-col"
-        >
-          {/* Header Bar */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-[#EAE8E3] bg-[#FAFAF8]">
-            <div className="flex items-center gap-3">
-              <span className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[#8E8E98]">
-                ATELIER DOSSIER
-              </span>
-              <span className="text-neutral-300">|</span>
-              <span className="font-sans text-xs tracking-widest text-[#111111] font-medium">
-                {item.code}
-              </span>
-            </div>
+      {/* Modal Dialog Card */}
+      <div className="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-[#D4AF37]/30 overflow-hidden z-10 my-auto animate-in fade-in zoom-in-95 duration-300">
+        
+        {/* Top Header Bar */}
+        <div className="bg-[#063F52] text-white px-6 py-4 flex items-center justify-between border-b border-[rgba(212,175,55,0.25)]">
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-[#E5C158]" />
+            <span className="font-sans text-[11px] tracking-[0.25em] uppercase font-bold text-[#E5C158]">
+              Haute Joaillerie Technical Dossier
+            </span>
+          </div>
 
+          <div className="flex items-center gap-2">
+            <button
+              onClick={handleShare}
+              className="p-1.5 rounded-full hover:bg-white/10 text-white/80 hover:text-white transition-colors cursor-pointer"
+              title="Share piece"
+            >
+              {copiedLink ? <Check className="w-4 h-4 text-[#E5C158]" /> : <Share2 className="w-4 h-4" />}
+            </button>
+            <button
+              onClick={() => onToggleWishlist(product)}
+              className="p-1.5 rounded-full hover:bg-white/10 text-white/80 hover:text-white transition-colors cursor-pointer"
+              title="Save to Wishlist"
+            >
+              <Heart className={`w-4 h-4 ${isWishlisted ? "fill-[#D4AF37] text-[#D4AF37]" : ""}`} />
+            </button>
             <button
               onClick={onClose}
-              className="p-1.5 text-[#5A5A62] hover:text-[#111111] hover:bg-[#EAE8E3]/50 rounded-full transition-colors cursor-pointer"
-              aria-label="Close dossier"
+              className="p-1.5 rounded-full hover:bg-white/10 text-white/80 hover:text-white transition-colors cursor-pointer ml-1"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
+        </div>
 
-          {/* Modal Body: Two-Column Atelier Spec Sheet */}
-          <div className="overflow-y-auto p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-            
-            {/* Left: Imagery & Gallery */}
-            <div className="lg:col-span-6 flex flex-col items-center">
-              <div className="relative aspect-square w-full bg-[#FAFAF8] border border-[#EAE8E3] rounded-2xl overflow-hidden flex items-center justify-center p-8 mb-4">
-                <Image
-                  src={currentImage}
-                  alt={item.name}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 500px"
-                  className="object-contain p-4"
-                />
-                
-                {/* Certification Seal */}
-                <div className="absolute bottom-4 left-4 flex items-center gap-1.5 px-3.5 py-1.5 bg-white/95 border border-[#EAE8E3] rounded-full shadow-xs backdrop-blur-xs">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#C2A676]" />
-                  <span className="font-sans text-[10px] tracking-[0.2em] uppercase font-semibold text-[#111111]">
-                    {item.certification}
+        {/* Modal Body: 2 Columns */}
+        <div className="grid grid-cols-1 md:grid-cols-12 max-h-[80vh] overflow-y-auto">
+          
+          {/* Left Column: Image Showcase */}
+          <div className="md:col-span-6 relative aspect-square md:aspect-auto bg-[#FDFBF7] flex items-center justify-center p-6 border-b md:border-b-0 md:border-r border-[#E5E9EB]">
+            <div className="relative w-full h-full min-h-[300px] md:min-h-[460px] rounded-2xl overflow-hidden shadow-inner border border-[#E5E9EB]">
+              <Image
+                src={product.image}
+                alt={product.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
+
+              {/* Tag Pill */}
+              {product.tag && (
+                <div className="absolute top-4 left-4 z-10 px-3 py-1 bg-[#063F52]/90 backdrop-blur-md border border-[#D4AF37]/50 rounded-full">
+                  <span className="font-sans text-[9px] font-bold tracking-widest uppercase text-[#E5C158]">
+                    {product.tag}
                   </span>
-                </div>
-              </div>
-
-              {/* Gallery Thumbnails */}
-              {item.gallery.length > 1 && (
-                <div className="flex items-center gap-3 w-full">
-                  {item.gallery.map((img, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => setActiveImageIndex(idx)}
-                      className={`relative w-20 h-20 border rounded-xl bg-[#FAFAF8] p-2 cursor-pointer transition-all overflow-hidden ${
-                        activeImageIndex === idx
-                          ? "border-[#111111] shadow-xs ring-1 ring-[#111111]"
-                          : "border-[#EAE8E3] hover:border-[#C2A676]"
-                      }`}
-                    >
-                      <Image
-                        src={img}
-                        alt={`${item.name} angle ${idx + 1}`}
-                        fill
-                        sizes="80px"
-                        className="object-contain p-1"
-                      />
-                    </button>
-                  ))}
                 </div>
               )}
 
-              {/* Atelier Hallmark Guarantee */}
-              <div className="mt-6 w-full p-4 bg-[#FAFAF8] border border-[#EAE8E3] text-center">
-                <p className="font-sans text-[11px] text-[#5A5A62] tracking-wider uppercase">
-                  {item.hallmark} · Certified Natural Untreated Stones
-                </p>
+              {/* Certification Badge */}
+              <div className="absolute bottom-4 left-4 z-10 flex items-center gap-1.5 px-3 py-1 bg-white/95 backdrop-blur-md rounded-full border border-[#E5E9EB] shadow-xs">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <span className="font-sans text-[10px] font-bold tracking-wider uppercase text-[#063F52]">
+                  {product.certification}
+                </span>
               </div>
             </div>
+          </div>
 
-            {/* Right: Technical Specifications Sheet */}
-            <div className="lg:col-span-6 flex flex-col justify-between">
-              <div>
-                <span className="font-sans text-[10px] font-semibold tracking-[0.3em] uppercase text-[#C2A676] block mb-1">
-                  Haute Joaillerie Creation
+          {/* Right Column: Gemological Dossier & Customization */}
+          <div className="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between bg-white text-left">
+            <div>
+              {/* Category Breadcrumbs */}
+              <div className="flex items-center gap-2 text-[10px] tracking-[0.25em] uppercase font-bold text-[#D4AF37] mb-1">
+                <span>{product.materialCategory}</span>
+                <span>·</span>
+                <span>{product.subcategory}</span>
+              </div>
+
+              {/* Title */}
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#063F52] font-normal leading-tight mb-2">
+                {product.title}
+              </h2>
+
+              {/* Price Indicator */}
+              <div className="flex items-baseline gap-2 mb-4">
+                <span className="font-sans text-sm font-bold tracking-wider uppercase text-[#0F6075]">
+                  {product.priceDisplay}
                 </span>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#111111] font-light uppercase tracking-wide mb-2 leading-tight">
-                  {item.name}
-                </h2>
-                <p className="font-sans text-xs text-[#5A5A62] mb-6">
-                  {item.subtitle}
-                </p>
+                <span className="text-[11px] font-sans text-[#8E8E98]">
+                  (Bespoke quotation based on carat &amp; metal alloy)
+                </span>
+              </div>
 
-                {/* Craftsmanship Note */}
-                <div className="p-4 bg-[#FAFAF8] border-l-2 border-[#C2A676] rounded-r-xl mb-6">
-                  <p className="font-sans text-xs text-[#5A5A62] leading-relaxed italic">
-                    &ldquo;{item.craftsmanship}&rdquo;
-                  </p>
-                  <span className="block font-sans text-[9px] uppercase tracking-widest text-[#8E8E98] mt-2">
-                    — Sneha Parekh, Creative Director
+              {/* Description */}
+              <p className="font-sans text-xs text-[#5A5A62] leading-relaxed mb-6 pb-4 border-b border-[#E5E9EB]">
+                {product.description}
+              </p>
+
+              {/* Gemological Specs Grid */}
+              <div className="space-y-3 mb-6 bg-[#FDFBF7] p-4 rounded-xl border border-[#E5E9EB]">
+                <div className="flex justify-between items-center text-xs">
+                  <span className="font-sans text-[10.5px] uppercase tracking-wider text-[#8E8E98]">
+                    Precious Metal
+                  </span>
+                  <span className="font-medium text-[#063F52]">{currentMetal}</span>
+                </div>
+
+                <div className="flex justify-between items-center text-xs">
+                  <span className="font-sans text-[10.5px] uppercase tracking-wider text-[#8E8E98]">
+                    Stones &amp; Cuts
+                  </span>
+                  <span className="font-medium text-[#063F52] text-right truncate max-w-[65%]">
+                    {product.stone}
                   </span>
                 </div>
 
-                {/* 4Cs Master Table */}
-                <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-[#111111] mb-3">
-                  Diamond & Gemological Specifications
-                </h3>
-
-                <div className="border-t border-[#EAE8E3] text-xs font-sans divide-y divide-[#F0EFEA] mb-6">
-                  <div className="py-2.5 flex justify-between">
-                    <span className="text-[#8E8E98] uppercase tracking-wider text-[10px]">
-                      Center Carat Weight
-                    </span>
-                    <span className="font-medium text-[#111111]">
-                      {item.caratCenter}
-                    </span>
-                  </div>
-                  <div className="py-2.5 flex justify-between">
-                    <span className="text-[#8E8E98] uppercase tracking-wider text-[10px]">
-                      Total Carat Weight (TW)
-                    </span>
-                    <span className="font-medium text-[#111111]">
-                      {item.caratTotal}
-                    </span>
-                  </div>
-                  <div className="py-2.5 flex justify-between">
-                    <span className="text-[#8E8E98] uppercase tracking-wider text-[10px]">
-                      Color Grading
-                    </span>
-                    <span className="font-medium text-[#111111]">
-                      {item.color}
-                    </span>
-                  </div>
-                  <div className="py-2.5 flex justify-between">
-                    <span className="text-[#8E8E98] uppercase tracking-wider text-[10px]">
-                      Clarity Grading
-                    </span>
-                    <span className="font-medium text-[#111111]">
-                      {item.clarity}
-                    </span>
-                  </div>
-                  <div className="py-2.5 flex justify-between">
-                    <span className="text-[#8E8E98] uppercase tracking-wider text-[10px]">
-                      Cut & Facet Symmetry
-                    </span>
-                    <span className="font-medium text-[#111111]">
-                      {item.cutGrade}
-                    </span>
-                  </div>
-                  <div className="py-2.5 flex justify-between">
-                    <span className="text-[#8E8E98] uppercase tracking-wider text-[10px]">
-                      Precious Metal & Weight
-                    </span>
-                    <span className="font-medium text-[#111111]">
-                      {item.metal} ({item.metalWeight})
-                    </span>
-                  </div>
-                  <div className="py-2.5 flex justify-between">
-                    <span className="text-[#8E8E98] uppercase tracking-wider text-[10px]">
-                      Measurements
-                    </span>
-                    <span className="font-medium text-[#111111]">
-                      {item.dimensions}
-                    </span>
-                  </div>
-                  <div className="py-2.5 flex justify-between">
-                    <span className="text-[#8E8E98] uppercase tracking-wider text-[10px]">
-                      Polish & Symmetry
-                    </span>
-                    <span className="font-medium text-[#111111]">
-                      {item.polish} / {item.symmetry}
-                    </span>
-                  </div>
-                  <div className="py-2.5 flex justify-between">
-                    <span className="text-[#8E8E98] uppercase tracking-wider text-[10px]">
-                      Fluorescence
-                    </span>
-                    <span className="font-medium text-[#111111]">
-                      {item.fluorescence}
-                    </span>
-                  </div>
+                <div className="flex justify-between items-center text-xs">
+                  <span className="font-sans text-[10.5px] uppercase tracking-wider text-[#8E8E98]">
+                    Certification Standard
+                  </span>
+                  <span className="font-medium text-[#0F6075]">{product.certification}</span>
                 </div>
 
+                <div className="flex justify-between items-center text-xs">
+                  <span className="font-sans text-[10.5px] uppercase tracking-wider text-[#8E8E98]">
+                    Atelier Origin
+                  </span>
+                  <span className="font-medium text-[#063F52]">Nagpur Studio (Sneha Parekh, GIA)</span>
+                </div>
               </div>
 
-              {/* Bespoke Acquisition Actions */}
-              <div className="pt-4 border-t border-[#EAE8E3] flex flex-col sm:flex-row gap-3">
-                <button
-                  onClick={() => {
-                    onClose();
-                    onBookViewing(item);
-                  }}
-                  className="btn-editorial btn-editorial-dark flex-1 cursor-pointer"
-                >
-                  <Calendar className="w-3.5 h-3.5" />
-                  <span>Request Private Viewing</span>
-                </button>
-                <a
-                  href={`https://wa.me/919876543210?text=Hello%20The%20Jewel%20Opera,%20I%20am%20inquiring%20about%20the%20${encodeURIComponent(
-                    item.name
-                  )}%20(Ref:%20${item.code})`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-editorial btn-editorial-outline flex-1 cursor-pointer text-center"
-                >
-                  <MessageCircle className="w-3.5 h-3.5" />
-                  <span>WhatsApp Concierge</span>
-                </a>
+              {/* Bespoke Alloy Customization Choice */}
+              <div className="mb-6">
+                <label className="block font-sans text-[10px] tracking-[0.2em] uppercase font-bold text-[#063F52] mb-2">
+                  Select Custom Metallurgy:
+                </label>
+                <div className="grid grid-cols-2 gap-2 text-xs font-sans">
+                  {["18KT White Gold", "18KT Rose Gold", "18KT Yellow Gold", "950 Platinum"].map((metal) => (
+                    <button
+                      key={metal}
+                      type="button"
+                      onClick={() => setSelectedCustomMetal(metal)}
+                      className={`py-2 px-3 rounded-lg border text-left transition-colors cursor-pointer text-[11px] ${
+                        currentMetal.includes(metal.split(" ")[1] || "")
+                          ? "border-[#063F52] bg-[#063F52] text-[#E5C158] font-semibold"
+                          : "border-[#E5E9EB] text-[#5A5A62] hover:border-[#D4AF37]"
+                      }`}
+                    >
+                      {metal}
+                    </button>
+                  ))}
+                </div>
               </div>
 
             </div>
 
+            {/* Direct CTAs */}
+            <div className="space-y-2.5 pt-4 border-t border-[#E5E9EB]">
+              <a
+                href={`https://wa.me/919823000000?text=${whatsappMessage}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full btn-atelier btn-atelier-teal py-3 text-xs flex items-center justify-center gap-2"
+              >
+                <MessageCircle className="w-4 h-4 text-[#E5C158]" />
+                <span>Enquire Price Dossier via WhatsApp</span>
+              </a>
+
+              <button
+                onClick={() => {
+                  onClose();
+                  onBookViewing(product);
+                }}
+                className="w-full btn-atelier btn-atelier-gold py-2.5 text-xs flex items-center justify-center gap-2"
+              >
+                <Calendar className="w-4 h-4 text-[#063F52]" />
+                <span>Schedule Private Atelier Viewing</span>
+              </button>
+            </div>
+
           </div>
-        </motion.div>
+
+        </div>
+
       </div>
-    </AnimatePresence>
+    </div>
   );
 }

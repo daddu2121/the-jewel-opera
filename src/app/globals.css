@@ -1,172 +1,155 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Brand Luxury Light Colors */
-  --color-porcelain: #FFFFFF;
-  --color-alabaster: #FAFAF8;
-  --color-warm-ivory: #F5F4F0;
-  --color-platinum: #EAE8E3;
-  --color-slate-hairline: #E5E7EB;
-  
+  /* Brand Luxury Palette for The Jewel Opera by Sneha Parekh */
+  --color-deep-teal: #063F52;
+  --color-vivid-teal: #0F6075;
+  --color-warm-gold: #D4AF37;
+  --color-gold-light: #E5C158;
+  --color-surface-soft: #FDFBF7;
+  --color-surface-pure: #FFFFFF;
+  --color-hairline: #E5E9EB;
+  --color-gold-border: rgba(212, 175, 55, 0.25);
+
   --color-charcoal-deep: #111111;
-  --color-charcoal-medium: #2C2C30;
   --color-charcoal-muted: #5A5A62;
   --color-charcoal-light: #8E8E98;
 
-  --color-champagne-gold: #C2A676;
-  --color-champagne-pale: #EFE6D8;
-  --color-gold-accent: #B38F56;
-
   /* Typography */
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", "Didot", "Playfair Display", Georgia, serif;
-  --font-sans: var(--font-montserrat), "Montserrat", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* ─── Base Reset & Luxury Typography ─── */
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-  font-size: 105.5%; /* Subtle, balanced font scale increase across all components */
+  font-size: 100%;
 }
 
 body {
-  background-color: #FAF9F5;
+  background-color: #FDFBF7;
   color: #111111;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  letter-spacing: -0.01em;
   background-image: 
-    /* Subtle geometric diamond facet watermark pattern */
-    linear-gradient(45deg, rgba(194, 166, 118, 0.045) 1px, transparent 1px),
-    linear-gradient(-45deg, rgba(194, 166, 118, 0.045) 1px, transparent 1px),
-    /* Delicate cotton paper micro-dot stationery texture */
-    radial-gradient(rgba(194, 166, 118, 0.09) 0.8px, transparent 0.8px);
-  background-size: 56px 56px, 56px 56px, 28px 28px;
-  background-position: 0 0, 0 0, 14px 14px;
+    radial-gradient(rgba(212, 175, 55, 0.08) 0.75px, transparent 0.75px),
+    linear-gradient(45deg, rgba(6, 63, 82, 0.015) 1px, transparent 1px);
+  background-size: 32px 32px, 64px 64px;
   background-attachment: fixed;
 }
 
-::selection {
-  background-color: #E8E2D8;
-  color: #111111;
-}
-
 /* ─── Luxury Editorial Lines & Accents ─── */
-.editorial-line {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.15), transparent);
-}
-
 .gold-hairline {
   height: 1px;
-  background: linear-gradient(90deg, transparent, #C2A676, transparent);
+  background: linear-gradient(90deg, transparent, #D4AF37, transparent);
 }
 
-.thin-underline {
-  position: relative;
-}
-.thin-underline::after {
-  content: "";
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background-color: #111111;
-  transform: scaleX(0.7);
-  transition: transform 0.3s ease;
-}
-.thin-underline:hover::after {
-  transform: scaleX(1);
+.teal-gold-gradient {
+  background: linear-gradient(135deg, #063F52 0%, #0F6075 60%, #08485C 100%);
 }
 
-/* ─── Clean Museum Glass & Stylish Curved Surfaces ─── */
-.museum-card {
+.gold-shimmer-text {
+  background: linear-gradient(135deg, #D4AF37 0%, #F5E1A4 50%, #D4AF37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ─── Luxury Atelier Card ─── */
+.atelier-card {
   background: #FFFFFF;
-  border: 1px solid #EAE8E3;
-  border-radius: 1.25rem; /* 20px stylish luxury curve */
+  border: 1px solid #E5E9EB;
+  border-radius: 1.25rem;
   overflow: hidden;
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 4px 20px -2px rgba(6, 63, 82, 0.04);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.museum-card:hover {
-  border-color: #C2A676;
-  box-shadow: 0 20px 35px -8px rgba(194, 166, 118, 0.12), 0 4px 16px rgba(0, 0, 0, 0.04);
-  transform: translateY(-2px);
+.atelier-card:hover {
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow: 0 20px 40px -8px rgba(6, 63, 82, 0.12), 0 4px 16px rgba(212, 175, 55, 0.1);
+  transform: translateY(-3px);
 }
 
-.spec-sheet-cell {
-  border-bottom: 1px solid #F0EFEA;
-  padding: 10px 0;
-}
-
-/* ─── Stylish Luxury Buttons (Refined Curved Contours) ─── */
-.btn-editorial {
+/* ─── Luxury Buttons ─── */
+.btn-atelier {
   font-family: var(--font-sans);
   text-transform: uppercase;
   letter-spacing: 0.18em;
   font-size: 0.72rem;
   font-weight: 500;
-  padding: 12px 28px;
-  border-radius: 9999px; /* Stylish modern luxury pill curve */
+  padding: 12px 26px;
+  border-radius: 9999px;
   transition: all 0.25s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  cursor: pointer;
 }
 
-.btn-editorial-dark {
-  background-color: #111111;
+.btn-atelier-teal {
+  background-color: #063F52;
   color: #FFFFFF;
-  border: 1px solid #111111;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #063F52;
+  box-shadow: 0 4px 14px rgba(6, 63, 82, 0.25);
 }
-.btn-editorial-dark:hover {
-  background-color: #262626;
-  border-color: #262626;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+.btn-atelier-teal:hover {
+  background-color: #0F6075;
+  border-color: #0F6075;
+  box-shadow: 0 6px 18px rgba(15, 96, 117, 0.35);
+  transform: translateY(-1px);
 }
 
-.btn-editorial-outline {
+.btn-atelier-gold {
+  background: linear-gradient(135deg, #D4AF37 0%, #E5C158 100%);
+  color: #063F52;
+  font-weight: 600;
+  border: 1px solid #D4AF37;
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3);
+}
+.btn-atelier-gold:hover {
+  background: linear-gradient(135deg, #E5C158 0%, #D4AF37 100%);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45);
+  transform: translateY(-1px);
+}
+
+.btn-atelier-outline {
   background-color: transparent;
-  color: #111111;
-  border: 1px solid #D5D3CC;
+  color: #063F52;
+  border: 1px solid #063F52;
 }
-.btn-editorial-outline:hover {
-  border-color: #111111;
-  background-color: #F5F4F0;
+.btn-atelier-outline:hover {
+  background-color: #063F52;
+  color: #FFFFFF;
 }
 
-.btn-editorial-gold {
-  background-color: #C2A676;
-  color: #FFFFFF;
-  border: 1px solid #C2A676;
-  box-shadow: 0 2px 8px rgba(194, 166, 118, 0.25);
+.btn-atelier-gold-outline {
+  background-color: transparent;
+  color: #D4AF37;
+  border: 1px solid rgba(212, 175, 55, 0.6);
 }
-.btn-editorial-gold:hover {
-  background-color: #B38F56;
-  border-color: #B38F56;
-  box-shadow: 0 4px 14px rgba(194, 166, 118, 0.35);
+.btn-atelier-gold-outline:hover {
+  border-color: #D4AF37;
+  background-color: rgba(212, 175, 55, 0.1);
+  color: #FFFFFF;
 }
 
 /* ─── Clean Custom Scrollbar ─── */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAFAF8;
+  background: #FDFBF7;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D8D6D0;
-  border-radius: 3px;
+  background: #D5DCDD;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #B8B6B0;
+  background: #0F6075;
 }
