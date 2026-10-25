@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { ChevronDown, Search, Heart } from "lucide-react";
+import Logo from "./Logo";
 import { CATEGORIES, MaterialCategory } from "@/data/products";
 
 interface NavbarProps {
@@ -131,18 +132,23 @@ export default function Navbar({
           </button>
         </div>
 
-        {/* ─── 2. CENTER: Bold Brand Masthead (Like TAMANNAAH) ─── */}
+        {/* ─── 2. CENTER: Bold Brand Masthead With Logo ─── */}
         <div className="absolute left-1/2 -translate-x-1/2 text-center pointer-events-auto">
           <Link
             href="/"
-            className="flex flex-col items-center justify-center text-center group cursor-pointer"
+            className="flex items-center justify-center gap-2.5 sm:gap-3.5 group cursor-pointer"
           >
-            <span className="font-serif text-xl sm:text-2xl md:text-3xl lg:text-[34px] tracking-[0.2em] uppercase text-[#111111] font-normal leading-none transition-colors group-hover:text-[#063F52]">
-              THE JEWEL OPERA
-            </span>
-            <span className="font-sans text-[8px] sm:text-[10px] tracking-[0.38em] uppercase text-[#D4AF37] font-semibold mt-1">
-              BY SNEHA PAREKH
-            </span>
+            <div className="shrink-0 transition-transform duration-300 group-hover:scale-105">
+              <Logo size={40} className="w-8 h-8 sm:w-10 sm:h-10 lg:w-11 lg:h-11" />
+            </div>
+            <div className="flex flex-col items-start text-left">
+              <span className="font-serif text-lg sm:text-2xl md:text-3xl lg:text-[32px] tracking-[0.2em] uppercase text-[#111111] font-normal leading-none transition-colors group-hover:text-[#063F52]">
+                THE JEWEL OPERA
+              </span>
+              <span className="font-sans text-[7.5px] sm:text-[9.5px] tracking-[0.38em] uppercase text-[#D4AF37] font-semibold mt-0.5 sm:mt-1">
+                BY SNEHA PAREKH
+              </span>
+            </div>
           </Link>
         </div>
 
