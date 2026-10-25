@@ -128,14 +128,14 @@ export default function DiamondCutsShowcase({
         </div>
 
         {/* Horizontal Cut Selection Pills */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-12">
+        <div className="flex sm:grid sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-8 sm:mb-12 overflow-x-auto no-scrollbar snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 py-1">
           {DIAMOND_CUTS.map((cut) => {
             const isSelected = activeCut.id === cut.id;
             return (
               <button
                 key={cut.id}
                 onClick={() => setActiveCut(cut)}
-                className={`p-4 rounded-2xl border text-left transition-all duration-300 cursor-pointer flex flex-col justify-between ${
+                className={`p-4 rounded-2xl border text-left transition-all duration-300 cursor-pointer flex flex-col justify-between shrink-0 w-[160px] sm:w-auto snap-start ${
                   isSelected
                     ? "bg-[#0F6075] border-[#E5C158] shadow-lg ring-1 ring-[#D4AF37]"
                     : "bg-white/5 border-white/15 hover:border-[#D4AF37]/60 hover:bg-white/10"

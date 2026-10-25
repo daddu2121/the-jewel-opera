@@ -48,7 +48,7 @@ export default function Hero({
             </div>
 
             {/* Main Title */}
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[54px] text-[#063F52] font-normal leading-[1.1] uppercase tracking-[0.04em] mb-4">
+            <h1 className="font-serif text-2xl sm:text-4xl lg:text-[54px] text-[#063F52] font-normal leading-[1.15] sm:leading-[1.1] uppercase tracking-[0.04em] mb-4">
               Where Rare Gems <br />
               <span className="italic font-light text-[#0F6075]">Become Modern</span> <br />
               Heirlooms.
@@ -257,13 +257,13 @@ export default function Hero({
         </div>
 
         {/* ─── 4 Pillars of The Jewel Opera Trust ─── */}
-        <div className="mt-14 pt-8 border-t border-[#E5E9EB] grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          <div className="flex flex-col items-center p-3 rounded-xl bg-white/60 border border-[#E5E9EB]/60">
-            <Award className="w-5 h-5 text-[#D4AF37] mb-1.5" />
-            <span className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#063F52]">
+        <div className="mt-10 sm:mt-14 pt-6 sm:pt-8 border-t border-[#E5E9EB] grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-6 text-center">
+          <div className="flex flex-col items-center p-2.5 sm:p-3 rounded-xl bg-white/60 border border-[#E5E9EB]/60">
+            <Award className="w-4 h-4 sm:w-5 sm:h-5 text-[#D4AF37] mb-1" />
+            <span className="font-sans text-[9.5px] sm:text-[11px] font-bold tracking-wider sm:tracking-[0.2em] uppercase text-[#063F52] leading-tight">
               GIA Graduate Diamond Expert
             </span>
-            <span className="font-sans text-[10px] text-[#5A5A62] mt-0.5">
+            <span className="font-sans text-[9px] sm:text-[10px] text-[#5A5A62] mt-0.5">
               Curated by Sneha Parekh
             </span>
           </div>

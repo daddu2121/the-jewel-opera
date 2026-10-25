@@ -145,7 +145,7 @@ export default function CategoryGrid({
         </div>
 
         {/* ─── 1. VISUAL EDITORIAL CATEGORY CARDS ─── */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-5 mb-14">
+        <div className="flex sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5 mb-10 sm:mb-14 overflow-x-auto no-scrollbar snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 py-1">
           {CATEGORY_SHOWCASE.map((item) => {
             const isSelected = selectedCategory === item.category;
             return (
@@ -158,7 +158,7 @@ export default function CategoryGrid({
                     onSelectCategory(item.category);
                   }
                 }}
-                className={`group relative rounded-2xl overflow-hidden aspect-[4/5] text-left transition-all duration-500 cursor-pointer shadow-sm hover:shadow-xl ${
+                className={`group relative rounded-2xl overflow-hidden aspect-[4/5] text-left transition-all duration-500 cursor-pointer shadow-sm hover:shadow-xl shrink-0 w-[170px] sm:w-auto snap-start ${
                   isSelected
                     ? "ring-2 ring-[#D4AF37] ring-offset-2 scale-[1.02] shadow-md"
                     : "hover:-translate-y-1"
